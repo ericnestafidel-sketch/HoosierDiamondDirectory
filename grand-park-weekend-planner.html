@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="logo.jpg" />
+    <title>Grand Park Weekend Planner: Hotels, Food &amp; Things to Do Between Games | Hoosier Diamond Directory</title>
+    <meta name="description" content="Grand Park weekend planner for tournament families: the 6 closest hotels with prices, where to eat in Westfield, what to do between games, and the campus rules that catch first-timers out." />
+    <link rel="canonical" href="https://hoosier-diamond-directory.vercel.app/grand-park-weekend-planner.html" />
+    <meta property="og:title" content="Grand Park Weekend Planner: Hotels, Food &amp; Things to Do Between Games | Hoosier Diamond Directory" />
+    <meta property="og:description" content="Grand Park weekend planner for tournament families: the 6 closest hotels with prices, where to eat in Westfield, what to do between games, and the campus rules that catch first-timers out." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hoosier-diamond-directory.vercel.app/grand-park-weekend-planner.html" />
+    <meta property="og:image" content="https://hoosier-diamond-directory.vercel.app/llws-volunteer-stadium-2010.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script defer src="/_vercel/insights/script.js"></script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #f5f1e8;
+        --surface: #fffdf7;
+        --surface2: #efe9da;
+        --ink: #1d2534;
+        --muted: #5a6373;
+        --line: #ddd3bd;
+        --navy: #152a44;
+        --navy2: #0e1e33;
+        --red: #b23a26;
+        --red-ink: #9c3220;
+        --gold: #c08a1e;
+        --chip: #ece4cf;
+        --ok: #2e6b34;
+        --okbg: #e2efdd;
+        --warnbg: #f7ecd2;
+        --shadow: 0 10px 28px rgba(21, 42, 68, .12);
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.12; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--red-ink); }
+      button { font: inherit; cursor: pointer; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- header / nav ---------- */
+      header.site {
+        background: linear-gradient(180deg, var(--navy), var(--navy2));
+        color: #f3efe3;
+        position: sticky; top: 0; z-index: 40;
+        box-shadow: 0 2px 14px rgba(0,0,0,.25);
+      }
+      .brandrow { display: flex; align-items: center; gap: 12px; padding: 12px 0 4px; flex-wrap: wrap; }
+      .ball {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: #f7f3e8; position: relative;
+        box-shadow: inset 0 0 0 2px rgba(21,42,68,.15);
+      }
+      .ball::before, .ball::after {
+        content: ""; position: absolute; top: 4px; bottom: 4px; width: 12px;
+        border: 2px dashed #b23a26; border-radius: 50%;
+      }
+      .ball::before { left: 2px; border-right: none; }
+      .ball::after { right: 2px; border-left: none; }
+      .brandname { font-family: "Fraunces", Georgia, serif; font-weight: 900; font-size: 1.28rem; letter-spacing: .01em; }
+      .brandname span { color: #e8b23a; }
+      .brandsub { font-size: .78rem; color: #c9d2de; margin-left: auto; text-align: right; }
+      nav.pages { display: flex; gap: 2px; flex-wrap: nowrap; overflow-x: auto; padding: 8px 0 10px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, #000 94%, transparent 100%); }
+      nav.pages::-webkit-scrollbar { display: none; }
+      nav.pages button {
+        flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        white-space: nowrap;
+      }
+      nav.pages button:hover { background: rgba(255,255,255,.1); color: #fff; }
+      nav.pages button[aria-current="page"] { background: #f3efe3; color: #152a44; }
+
+      /* ---------- pages ---------- */
+      .page { display: none; padding: 26px 0 54px; }
+      .page.active { display: block; }
+      .pagetitle { font-size: clamp(1.7rem, 4.5vw, 2.5rem); font-weight: 900; margin-bottom: 8px; }
+      .lede { color: var(--muted); max-width: 62ch; font-size: 1.02rem; }
+      .photohero { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); margin: 18px 0 20px; }
+      .photohero img { display: block; width: 100%; height: auto; }
+      .photohero figcaption { font-size: .85rem; color: var(--muted); padding: 10px 14px; background: var(--surface); }
+      .crumb { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--red-ink); margin-bottom: 10px; }
+
+      /* ---------- cards ---------- */
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px;
+      }
+      .card h3 { font-size: 1.12rem; font-weight: 600; }
+      .card .meta { font-size: .86rem; color: var(--muted); }
+      .card .note { font-size: .92rem; }
+      .cardfoot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .fee { font-weight: 800; }
+      .tag {
+        font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+        background: var(--chip); border-radius: 5px; padding: 3px 7px; color: var(--ink);
+      }
+      .tag.red { background: var(--red); color: #fff; }
+      .afflink { font-weight: 700; font-size: .9rem; }
+      .affnote { font-size: .72rem; color: var(--muted); }
+
+      section.block { margin-top: 34px; }
+      section.block > h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+      section.block > .sub { color: var(--muted); max-width: 64ch; margin-bottom: 14px; }
+
+      .prose { max-width: 68ch; }
+      .prose h2 { font-size: 1.35rem; font-weight: 900; margin: 26px 0 8px; }
+      .prose h2:first-child { margin-top: 0; }
+      .prose p { margin-bottom: 12px; }
+      .prose ul { margin: 0 0 12px; padding-left: 20px; }
+      .prose li { margin-bottom: 6px; }
+      .callout { background: var(--surface2); border-radius: 10px; padding: 14px 16px; margin: 16px 0; font-size: .95rem; }
+      .callout strong { display: block; margin-bottom: 3px; }
+      .pick { border-top: 3px solid var(--red); }
+      .pick .why { font-size: .92rem; }
+      .pick .price { font-size: 1.05rem; font-weight: 800; }
+      .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+      footer.site { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--muted); font-size: .85rem; margin-top: 10px; }
+      footer.site .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+
+      /* split-site additions: nav/tiles are real links now, same look as the buttons */
+      .pages a { flex: none; background: transparent; border: 1px solid transparent; color: #dbe2ec;
+        padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600; min-height: 36px;
+        display: inline-flex; align-items: center; text-decoration: none; }
+      .pages a:hover { background: rgba(255,255,255,.1); color: #fff; }
+      .pages a[aria-current="page"] { background: #f3efe3; color: #152a44; }
+      a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+      a.tile { text-decoration: none; }
+
+      /* ---------- mobile nav: hamburger toggle ---------- */
+      .nav-toggle { display: none; }
+      @media (max-width: 860px) {
+        .nav-toggle {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: transparent; border: 1px solid rgba(255,255,255,.35); color: #f3efe3;
+          border-radius: 8px; padding: 8px 12px; font-size: .95rem; font-weight: 700;
+          min-height: 40px; margin: 4px 0 10px; cursor: pointer;
+        }
+        .nav-toggle:hover { background: rgba(255,255,255,.1); }
+        nav.pages {
+          display: none; flex-direction: column; align-items: stretch; gap: 2px;
+          padding: 0 0 10px; max-height: calc(100vh - 130px); overflow-y: auto;
+        }
+        header.site.nav-open nav.pages { display: flex; }
+        nav.pages a { justify-content: flex-start; }
+      }
+      @media (max-width: 560px) {
+        .brandsub { display: none; }
+      }
+
+      /* ---------- purchase links: price-in-button pattern, Dec 1 2026 ---------- */
+      .buybtn { display:block; background:var(--navy); color:#f3efe3; text-align:center; font-weight:800; font-size:1rem; padding:12px 16px; border-radius:8px; text-decoration:none; margin-top:10px; }
+      .buybtn:hover { background:var(--navy2); color:#fff; }
+      .buybtn .pr { color:#e8b23a; }
+      .why { margin:0 0 10px; padding-left:20px; font-size:.92rem; }
+      .why li { margin-bottom:4px; }
+      .keep { font-size:.88rem; color:var(--muted); margin-bottom:8px; }
+      .keep strong { color:var(--ink); }
+      .bottomline { font-size:.95rem; margin-bottom:4px; }
+      .pricenote { font-size:.72rem; color:var(--muted); margin-top:6px; text-align:center; }
+      table.costs { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.94rem; }
+      table.costs th, table.costs td { padding:11px 13px; text-align:left; vertical-align:top; }
+      table.costs thead th { background:var(--navy); color:#f3efe3; font-size:.82rem; letter-spacing:.05em; text-transform:uppercase; }
+      table.costs tbody tr + tr td { border-top:1px solid var(--line); }
+    </style>
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227007751752536" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <div class="brandrow">
+          <div class="ball" aria-hidden="true"></div>
+          <div class="brandname">Hoosier Diamond <span>Directory</span></div>
+          <div class="brandsub">Youth baseball in Indiana — tournaments,<br />training, gear &amp; straight answers</div>
+        </div>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav">☰ Menu</button>
+        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html">Home</a><a href="tournaments.html">Tournaments</a><a href="cages.html">Cages Near Me</a><a href="bats.html">Bats</a><a href="training-tools.html">Training Tools</a><a href="gloves.html">Best Gloves</a><a href="best-glove-10u.html">Best Glove 10U</a><a href="best-cleats.html">Best Cleats</a><a href="cleats.html">Starter Kit</a><a href="first-season.html">First Season</a><a href="rec-leagues.html">Rec Leagues</a><a href="questions.html">Team Questions</a><a href="costs-indiana.html">Cost in Indiana</a><a href="player-pool.html">Player Pool</a><a href="how.html">How It Works</a></nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+<section class="page active" data-page="grand-park-weekend-planner">
+        <div class="crumb">Trip planning &middot; Dec 7, 2026</div>
+        <h1>Grand Park Weekend Planner: Hotels, Food, and What to Do Between Games</h1>
+        <p class="lede">Grand Park in Westfield is the biggest youth sports weekend in Indiana — 400 acres, 26 baseball diamonds, and thousands of families in town at once. This is the whole weekend in one place: where to stay, where to eat, what to do between games, and the campus rules that catch first-timers out.</p>
+        <figure class="photohero">
+          <img src="llws-volunteer-stadium-2010.jpg" alt="A Little League World Series game in progress at Volunteer Stadium, with the field, players, and a full crowd behind home plate" />
+          <figcaption>Game action at Volunteer Stadium during the 2010 Little League World Series. A Grand Park weekend runs the same way — games all day, then the evening is yours. Photo: Ruhrfisch, CC BY-SA 4.0, via Wikimedia Commons.</figcaption>
+        </figure>
+        <div class="prose">
+          <h2>The weekend at a glance</h2>
+          <p>Grand Park Sports Campus sits at <strong>711 E. 191st St. in Westfield</strong>, just north of Indianapolis: 400 acres with 26 baseball and softball diamonds, 31 multi-purpose fields, a 370,000-square-foot indoor Events Center, and the Pacers Athletic Center with eight indoor courts. Most baseball tournaments run Friday through Sunday, with pool play Saturday and brackets Sunday — and the campus is big enough that the wrong parking lot can add ten minutes of walking each way. Check your field assignment before you leave the hotel, and bring bikes or scooters if you have them: families use them to get between diamonds.</p>
+          <div class="callout"><strong>Know before you go:</strong> parking is free, but the campus rules are strict — no spectator coolers or containers of any size, no outside food or beverages, no glass bottles or aluminum cans, and no open-flame or Blackstone grills. Leave the cooler in the car. RVs and campers park in Lot C, and overnight parking is not allowed.</div>
+
+          <h2>Where to stay</h2>
+          <p>Book early — the hotels closest to the fields sell out months ahead on the big weekends. The six closest options, with typical summer-weekend ranges checked December 7, 2026. Our <a href="hotels-grand-park.html">Grand Park hotels page</a> has the full rundown with drive times and booking tips.</p>
+          <ul>
+            <li><a href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FIndianapolis-Hotels-Cambria-Hotel-Westfield-Indianapolis.h19661515.Hotel-Information&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZwv14xQuX" target="_blank" rel="noopener sponsored">Wyndham Westfield</a> — closest to the fields, ~$250–$300/night.</li>
+            <li><a href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FIndianapolis-Hotels-Holiday-Inn-Express-Suites-Westfield-Indianapolis-By-IHG.h114909490.Hotel-Information&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZIABK56Pu" target="_blank" rel="noopener sponsored">Holiday Inn Express &amp; Suites Westfield</a> — newest build, ~$200–$280/night.</li>
+            <li><a href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FIndianapolis-Hotels-SpringHill-Suites-By-Marriott-Indianapolis-Westfield.h33242552.Hotel-Information&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZ586gc_4G" target="_blank" rel="noopener sponsored">SpringHill Suites Westfield</a> — best for a family of four, ~$250–$330/night.</li>
+            <li><a href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FIndianapolis-Hotels-Hampton-Inn-Westfield.h18109729.Hotel-Information&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZ5n816xT0" target="_blank" rel="noopener sponsored">Hampton Inn Westfield</a> — free breakfast, pet-friendly, ~$250–$300/night.</li>
+            <li><a href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FIndianapolis-Hotels-Holiday-Inn-Express-Suites-North-Carmel-Westfield.h554055.Hotel-Information&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZHerenmx4" target="_blank" rel="noopener sponsored">Holiday Inn Express Carmel North</a> — lowest summer-weekend price, ~$200–$270/night.</li>
+            <li><a href="https://expedia.com/affiliate?siteid=1&amp;landingPage=https%3A%2F%2Fwww.expedia.com%2FIndianapolis-Hotels-Home2-Suites-By-Hilton-Carmel-Indianapolis.h49260937.Hotel-Information&amp;camref=1100l6A87P&amp;creativeref=1100l68075&amp;adref=PZi_TTidqC" target="_blank" rel="noopener sponsored">Home2 Suites Carmel</a> — in-room kitchen, ~$230–$320/night.</li>
+            <li><a href="https://vrbo.com/affiliates/search-westfield-dateless.er5ETwH" target="_blank" rel="noopener sponsored">Vrbo homes around Westfield</a> — worth a look for a full team family group that wants a house instead of rooms.</li>
+          </ul>
+          <p>Coming for the Little League regionals instead? They play in Whitestown, not Westfield — our <a href="little-league-regionals-whitestown.html">Whitestown regionals page</a> covers those dates and the same hotel cluster.</p>
+
+          <h2>Where to eat</h2>
+          <p>Westfield&rsquo;s downtown is built for team dinners. Park Street is Restaurant Row; Main Street has the breweries and barbecue. All of these welcome families, and the group-friendly ones are noted.</p>
+          <ul>
+            <li><strong>Field Brewing</strong> — 303 E. Main St., about 5 minutes from the fields. Restaurant and brewery with a seasonal menu, weekend brunch, and non-alcoholic drinks; all ages welcome, and it takes group bookings.</li>
+            <li><strong>Big Hoffa&rsquo;s Smokehouse</strong> — 800 E. Main St., about 6 minutes. Locally owned barbecue that started as a food truck in 2003 — smoked meats, patios, and seating for large groups.</li>
+            <li><strong>The Italian House</strong> — 219 Park St., about 6 minutes. Italian in a restored historic home on Restaurant Row, with patio dining in warmer months.</li>
+            <li><strong>Nyla&rsquo;s</strong> — 211 Park St., about 6 minutes. Chef-inspired Americana in a red barn next to The Italian House, made-from-scratch dinners for all ages.</li>
+            <li><strong>Westfield Collective</strong> — 750 E. 181st St. Four-acre food hall with six restaurants and three bars, plus sand volleyball courts — the spot when the whole team can&rsquo;t agree on one cuisine.</li>
+            <li><strong>Grindstone on the Monon</strong> — 17470 Wheeler Rd. Hearty, locally sourced American dishes right along the Monon Trail — a good post-game stop if you rode or walked the trail.</li>
+          </ul>
+
+          <h2>What to do between games</h2>
+          <p>The gap between pool play and brackets is the best part of a Grand Park weekend if you use it. Six options, all within about half an hour:</p>
+          <ul>
+            <li><strong>Monon Trail</strong> — the paved 25-mile trail runs right through Westfield and Carmel. Bike or walk it for a morning run or a ride to coffee before the first game.</li>
+            <li><strong>Grand Junction Plaza</strong> — downtown Westfield, minutes from the fields. Splash pad in summer, ice ribbon in winter, and a performance pavilion with events most weekends.</li>
+            <li><strong>Conner Prairie</strong> — Fishers. A living-history museum with hands-on 1800s exhibits and a tethered balloon ride; the easiest all-ages afternoon in the area.</li>
+            <li><strong>The Children&rsquo;s Museum of Indianapolis</strong> — about 35 minutes south. The world&rsquo;s largest children&rsquo;s museum, with its own sports experience included in admission.</li>
+            <li><strong>Carmel Arts &amp; Design District</strong> — just south of Westfield. A walkable downtown of galleries, shops, and restaurants that works well for a team dinner.</li>
+            <li><strong>Birdies Miniature Golf</strong> — Westfield. 36 holes of mini golf — the low-effort, high-fun pick for a team with an hour to kill.</li>
+          </ul>
+          <p>Pick your tournament first — our <a href="tournaments.html">2027 Indiana tournaments page</a> lists the Grand Park events by date and age — then work the weekend around it.</p>
+          <p class="note">Hotel prices are typical summer-weekend ranges, checked December 7, 2026 — they move. Restaurant details as listed by the venues. Links earn us a small commission at no extra cost to you — see our <a href="disclosure.html">Affiliate Disclosure</a>.</p>
+          <p><a href="tournaments.html">2027 tournaments &rarr;</a> &middot; <a href="hotels-grand-park.html">Where to stay near Grand Park &rarr;</a> &middot; <a href="little-league-regionals-whitestown.html">Little League regionals in Whitestown &rarr;</a></p>
+        </div>
+      </section>
+    </main>
+
+<footer class="site">
+      <div class="wrap">
+        <span>Hoosier Diamond Directory — Indiana youth baseball tournaments, cages, gear guides, and straight answers for parents and coaches.</span>
+        <span>Contact: <a href="mailto:hoosierdiamonddirectory@gmail.com">hoosierdiamonddirectory@gmail.com</a> · <a href="https://player-pool.net/" target="_blank" rel="noopener">player-pool.net</a> &middot; <a href="https://hoosier-softball-diamond-directory.vercel.app/" target="_blank" rel="noopener">Hoosier Softball Diamond Directory</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="disclosure.html">Affiliate Disclosure</a></span>
+        <span>Listings &amp; prices are typical ranges unless a host fee is shown, verified before anything goes public.</span>
+      </div>
+    </footer>
+    <script>
+      /* mobile nav toggle: show/hide the page menu on small screens */
+      (function () {
+        var btn = document.querySelector('.nav-toggle');
+        var header = document.querySelector('header.site');
+        if (!btn || !header) return;
+        btn.addEventListener('click', function () {
+          var open = header.classList.toggle('nav-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        header.querySelectorAll('nav.pages a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            header.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      })();
+    </script>
+</body>
+</html>
