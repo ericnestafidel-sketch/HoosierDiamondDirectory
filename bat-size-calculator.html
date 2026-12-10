@@ -6,10 +6,10 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="logo.jpg" />
     <title>Bat Size Calculator: What Size Bat Does My Kid Need? | Hoosier Diamond Directory</title>
-    <meta name="description" content="Answer three questions — age, height, league — and get the right bat length, drop weight, and stamp for your Indiana youth baseball player, plus the guide that matches." />
+    <meta name="description" content="Answer three questions — age, height, league — and get the right bat length, drop weight, and stamp for your Indiana youth baseball player, plus the 2027 bat to buy for their size and the guide that matches." />
     <link rel="canonical" href="https://hoosier-diamond-directory.vercel.app/best-bat-13u.html" />
     <meta property="og:title" content="Bat Size Calculator: What Size Bat Does My Kid Need? | Hoosier Diamond Directory" />
-    <meta property="og:description" content="Answer three questions — age, height, league — and get the right bat length, drop weight, and stamp for your Indiana youth baseball player, plus the guide that matches." />
+    <meta property="og:description" content="Answer three questions — age, height, league — and get the right bat length, drop weight, and stamp for your Indiana youth baseball player, plus the 2027 bat to buy for their size and the guide that matches." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hoosier-diamond-directory.vercel.app/bat-size-calculator.html" />
     <meta property="og:image" content="https://hoosier-diamond-directory.vercel.app/baseball-swing.jpg" />
@@ -342,7 +342,7 @@
 <section class="page active" data-page="bat-size-calculator">
         <div class="crumb">Tool · Gear guide</div>
         <h1>Bat Size Calculator: What Size Bat Does My Kid Need?</h1>
-        <p class="lede">Three answers decide the bat — <strong>age, height, and league</strong>. Put them in below and the calculator gives you the length, the drop weight, and the stamp your player's league actually requires, plus the guide that matches their age. Same numbers as our <a href="bat-sizing.html">Youth Bat Sizing Guide</a> — this just does the looking-up for you.</p>
+        <p class="lede">Three answers decide the bat — <strong>age, height, and league</strong>. Put them in below and the calculator gives you the length, the drop weight, and the stamp your player's league actually requires, plus the 2027 bat to buy for their size and the guide that matches their age. Same numbers as our <a href="bat-sizing.html">Youth Bat Sizing Guide</a> — this just does the looking-up for you.</p>
         <div class="gearhero"><img src="baseball-swing.jpg" alt="A baseball player mid-swing, driving a wooden bat through the zone" /></div>
         <h2>Find your player's bat size</h2>
         <form id="calc" onsubmit="return false;" style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px;">
@@ -462,6 +462,46 @@
           if (age <= 16) return { len: '32&Prime;&ndash;33&Prime;', drop: '&minus;3', stamp: 'BBCOR', guide: 'bats.html', gname: 'All youth bats by age' };
           return { len: '33&Prime;&ndash;34&Prime;', drop: '&minus;3', stamp: 'BBCOR', guide: 'bats.html', gname: 'All youth bats by age' };
         }
+        function recFor(age, league) {
+          var note = '<p style="font-size:.85rem;color:var(--muted);">2027 prices checked Dec 10, 2026 at Dick\'s and JustBats (DeMarini.com where noted).</p>';
+          var u7t = '<p><strong>2027 bat to buy (travel, USSSA):</strong> <a href="best-bat-8u.html">Rawlings Icon JBB (-11) 2027</a> — $299.99 at JustBats. Budget: <a href="best-bat-8u.html">Louisville Slugger Atlas 2.0 JBB (-10) 2027</a> — $199.95 at JustBats.</p>';
+          var u7r = '<p><strong>2027 bat to buy (rec, USA):</strong> <a href="best-bat-8u.html">Easton Hype Fire Tee Ball (-13) 2027</a> — $99.99 at Dick\'s. Budget: <a href="best-bat-8u.html">Louisville Slugger Dynasty USA (-11) 2027</a> — $109.95 at JustBats.</p>';
+          var u9t = '<p><strong>2027 bat to buy (travel, USSSA):</strong> <a href="best-bat-9u.html">DeMarini Zen USSSA (-10) 2027</a> — $349.99 at Dick\'s. Budget: <a href="best-bat-9u.html">Louisville Slugger Atlas 2.0 USSSA (-10) 2027</a> — $249.95 at JustBats — the pick if your player is still on the -11 end of the range; there is no 2027 Zen -11.</p>';
+          var u9r = '<p><strong>2027 bat to buy (rec, USA):</strong> <a href="best-bat-9u.html">Easton Hype Fire USA (-10) 2027</a> — $349.99 at JustBats. Budget: <a href="best-bat-9u.html">DeMarini Uprising USA (-11) 2027</a> — $119.99 at JustBats.</p>';
+          var t10t = '<p><strong>2027 bat to buy (travel, USSSA):</strong> <a href="best-bat-10u.html">DeMarini Zen USSSA (-10) 2027</a> — $349.99 at Dick\'s (value) or <a href="best-bat-10u.html">Easton Hype Fire USSSA (-10) 2027</a> — $399.99 at Dick\'s (top composite). Clearance: 2026 Hype Fire (-10), $250 at JustBats.</p>';
+          var t10r = '<p><strong>2027 bat to buy (rec, USA):</strong> <a href="best-bat-10u.html">Easton Hype Fire USA (-10) 2027</a> — $349.99 at JustBats. Clearance: Rawlings Clout AI USA (-10) 2026, $119.99 at Dick\'s (checked Dec 9).</p>';
+          var u12t = '<p><strong>2027 bat to buy (travel, USSSA):</strong> <a href="best-bat-12u.html">DeMarini Zen USSSA (-8) 2027</a> — $349.95. Clearance: 2026 Zen (-8) NEW closeout, $119.95–$139.95 at JustBats. Strong 12-year-old moving to -5: <a href="best-bat-12u.html">Zen USSSA (-5) 2027</a> — $349.95.</p>';
+          var u12r = '<p><strong>2027 bat to buy (rec, USA):</strong> <a href="best-bat-12u.html">Easton Hype Fire USA (-8) 2027</a> — $349.99 at JustBats.</p>';
+          var t13t = '<p><strong>2027 bat to buy (travel, USSSA):</strong> <a href="best-bat-13u.html">DeMarini Zen USSSA (-5) 2027</a> — $349.95. Budget: <a href="best-bat-13u.html">Louisville Slugger Atlas 2.0 USSSA (-5) 2027</a> — $249.95 at JustBats.</p>';
+          var t13s = '<p><strong>2027 bat to buy (school, BBCOR):</strong> <a href="best-bat-13u.html">DeMarini The Goods BBCOR 2027</a> — $399.95 at JustBats (value) or <a href="best-bat-13u.html">Easton Hype Fire BBCOR 2027</a> — $449.99 at Dick\'s (top). Clearance: 2026 Hype Fire BBCOR NEW closeout, $299.99 at JustBats; 2026 Icon BBCOR, about $350.</p>';
+          var t13r = '<p><strong>2027 bat to buy (rec, USA):</strong> <a href="best-bat-13u.html">Easton Hype Fire USA (-5) 2027</a> — $349.99 at JustBats.</p>';
+          var bbc = '<p><strong>2027 bat to buy (BBCOR):</strong> <a href="best-bat-13u.html">DeMarini The Goods BBCOR 2027</a> — $399.95 at JustBats (value) or <a href="best-bat-13u.html">Easton Hype Fire BBCOR 2027</a> — $449.99 at Dick\'s (top). Clearance: 2026 Hype Fire BBCOR NEW closeout, $299.99 at JustBats; 2026 Icon BBCOR, about $350.</p>';
+          if (age >= 14) return bbc + note;
+          if (age === 13) {
+            if (league === 'school') return t13s + note;
+            if (league === 'rec') return t13r + note;
+            if (league === 'unsure') return t13t + t13s + note;
+            return t13t + note;
+          }
+          if (age <= 7) {
+            if (league === 'travel') return u7t + note;
+            if (league === 'rec' || league === 'school') return u7r + note;
+            return u7t + u7r + note;
+          }
+          if (age <= 9) {
+            if (league === 'travel') return u9t + note;
+            if (league === 'rec' || league === 'school') return u9r + note;
+            return u9t + u9r + note;
+          }
+          if (age === 10) {
+            if (league === 'travel') return t10t + note;
+            if (league === 'rec' || league === 'school') return t10r + note;
+            return t10t + t10r + note;
+          }
+          if (league === 'travel') return u12t + note;
+          if (league === 'rec' || league === 'school') return u12r + note;
+          return u12t + u12r + note;
+        }
         btn.addEventListener('click', function () {
           var age = parseInt(document.getElementById('age').value, 10);
           var ft = parseInt(document.getElementById('hft').value, 10);
@@ -484,6 +524,7 @@
             + '<p style="font-size:1.15rem;"><strong>' + len + '&Prime; long</strong> &middot; drop <strong>' + drop + '</strong> &middot; <strong>' + stamp + '</strong> stamp</p>'
             + '<p>Height says ' + len + '&Prime;; age ' + age + ' usually swings ' + row.len + '. If those two disagree by more than an inch, trust height — and when in doubt, go shorter and lighter.' + tallNote + '</p>'
             + '<p>Before you buy, do the <strong>hold test</strong>: bottom hand only, arm straight out — if the barrel dips before 30 seconds, it&rsquo;s too heavy.</p>'
+            + recFor(age, league)
             + '<p><a href="' + row.guide + '">' + row.gname + ' &rarr;</a> &middot; <a href="bat-sizing.html">Full sizing guide &rarr;</a></p>';
           box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
