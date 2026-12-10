@@ -382,19 +382,7 @@
         <p class="resultcount" id="tourncount"></p>
         <div class="grid" id="tourngrid"></div>
 
-        <section class="block">
-          <h2>Where to stay for a tournament weekend</h2>
-          <p class="sub">Most of these weekends need at least one night — here are the hotels near the fields, with the ones families actually book.</p>
-          <ul>
-            <li><a href="hotels-grand-park.html">Where to stay near Grand Park (Westfield)</a> — 6 hotels for Grand Park tournament weekends.</li>
-            <li><a href="hotels-indianapolis.html">Where to stay in Indianapolis</a> — 6 hotels near Victory Field and Butler.</li>
-            <li><a href="hotels-fort-wayne.html">Where to stay near Fort Wayne tournaments</a> — 6 hotels for tournament weekends.</li>
-            <li><a href="hotels-evansville.html">Where to stay near Evansville tournaments</a> — 6 hotels for tournament weekends.</li>
-            <li><a href="hotels-south-bend.html">Where to stay near South Bend tournaments</a> — 6 hotels for tournament weekends.</li>
-            <li><a href="grand-park-weekend-planner.html">Grand Park weekend planner</a> — hotels, where to eat, and what to do between games, all in one place.</li>
-            <li><a href="little-league-regionals-whitestown.html">Little League regionals in Whitestown</a> — Great Lakes &amp; Midwest, August 2027, with where to stay for a week of games.</li>
-          </ul>
-        </section>
+        
 
         <section class="block">
           <h2>Spotlight: Covington, Indiana</h2>
@@ -642,6 +630,30 @@
           note: "USSSA state qualifier with all games on turf across the Columbus-area parks — Ceraland Sports Complex, Jennings County HS, North Vernon City Park and Brownstown Central HS. 3-game guarantee.",
           url: "https://inbaseball.usssa.com/event/usssa-experience-all-games-on-turf-3/", linkLabel: "Event page & registration →" },
       ];
+var HOTELS = {
+        "Westfield": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DWestfield%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6023663%26latLong%3D40.042816%252C-86.127487%26flexibility%3D0_DAY%26d1%3D2027-06-04%26startDate%3D2027-06-04%26d2%3D2027-06-05%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1&camref=1100l6A87P&creativeref=1100l68075&adref=PZMksWcXeV",
+        "Indianapolis": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DIndianapolis%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1598%26latLong%3D39.768402%252C-86.158066%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZqiS4ew0_",
+        "Columbus": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DColumbus%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6059773%26latLong%3D39.201441%252C-85.92138%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZNbaRM1CP",
+        "Fort Wayne": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DFort%2BWayne%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1268%26latLong%3D41.079273%252C-85.139351%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZdK3oi1tb",
+        "Evansville": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DEvansville%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D1179%26latLong%3D37.971335%252C-87.56942%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZXLAyk_RS",
+        "South Bend": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DSouth%2BBend%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6023340%26latLong%3D41.676365%252C-86.251953%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZuHTPVnp9",
+        "Greenwood": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DGreenwood%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D8046%26latLong%3D39.613659%252C-86.106651%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZTr0dRw2c",
+        "Lafayette": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DLafayette%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6059760%26latLong%3D40.416702%252C-86.87529%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZhRSuiD8T",
+        "Michigan City": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DMichigan%2BCity%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D8727%26latLong%3D41.707539%252C-86.895027%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ8maRyNuo",
+        "Kokomo": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DKokomo%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6059761%26latLong%3D40.486427%252C-86.133606%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ2S5gPBKv",
+        "Crown Point": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DCrown%2BPoint%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D94141%26latLong%3D41.416981%252C-87.365313%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZVLtZc0DZ",
+        "North Vernon": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DNorth%2BVernon%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D55874%26latLong%3D39.006165%252C-85.623581%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZmRyIKmI_",
+        "Covington": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DCovington%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D3000435899%26latLong%3D40.140335%252C-87.395691%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZANInzRlY",
+        "Warsaw": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DWarsaw%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D6212969%26latLong%3D41.238102%252C-85.853054%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZhxjcDRXs",
+        "Brownsburg": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DBrownsburg%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D55072%26latLong%3D39.843374%252C-86.397781%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZHqLddVJt",
+        "Clarksville": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DClarksville%252C%2BIndiana%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D9727%26latLong%3D38.296733%252C-85.759929%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ8TqyXOp8",
+      };
+      function hotelCity(city) {
+        var s = city.split(/[\u00b7\/\u2013\u2014]/)[0].trim().replace(/,.*$/, '').trim();
+        if (s === 'Grand Park') return 'Westfield';
+        if (s === 'Indy' || s === 'Indianapolis area') return 'Indianapolis';
+        return s;
+      }
       var tournAge = "all", tournMonth = "all", tournQuery = "";
       function renderTournaments() {
         var grid = document.getElementById("tourngrid");
@@ -655,9 +667,11 @@
         document.getElementById("tourncount").textContent = list.length + (list.length === 1 ? " tournament" : " tournaments") + (tournAge === "all" ? "" : " with a bracket in this age range");
         grid.innerHTML = list.map(function (t) {
           var link = t.url ? '<a class="afflink" href="' + t.url + '" target="_blank" rel="noopener">' + (t.linkLabel || 'Host site →') + '</a>' : '<span class="affnote">Entry via host site</span>';
+          var hc = hotelCity(t.city);
+          var hlink = hc && HOTELS[hc] ? ' <a class="afflink" href="' + HOTELS[hc] + '" target="_blank" rel="noopener sponsored">Hotels near ' + hc + ' →</a>' : '';
           return '<article class="card"><div>' + (t.tag ? '<span class="tag red">' + t.tag + '</span>' : '') +
             '</div><h3>' + t.name + '</h3><p class="meta">' + t.city + ' · Ages ' + t.ages + ' · ' + t.months + '</p>' +
-            '<p class="note">' + t.note + '</p><div class="cardfoot"><span class="fee">' + t.fee + '</span>' + link + '</div></article>';
+            '<p class="note">' + t.note + '</p><div class="cardfoot"><span class="fee">' + t.fee + '</span>' + link + hlink + '</div></article>';
         }).join("") || '<div class="empty">No tournaments in that range yet.</div>';
       }
       document.getElementById("tournchips").addEventListener("click", function (e) {

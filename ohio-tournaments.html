@@ -382,14 +382,7 @@
           <p class="sub">All nine Ohio weekends are on college fields — eight at Xavier University in Cincinnati and one at Bill Davis Stadium, home of Ohio State baseball in Columbus. College fields mean real dugouts, real sightlines, and a campus to walk around between games.</p>
         </section>
 
-        <section class="block">
-          <h2>Where to stay for a tournament weekend</h2>
-          <p class="sub">Most of these weekends need at least one night — here are the hotels near the fields, with the ones families actually book.</p>
-          <ul>
-            <li><a href="hotels-cincinnati.html">Where to stay near Xavier University (Cincinnati)</a> — 6 hotels within 12 minutes of Hayden Field.</li>
-            <li><a href="tournaments.html">Indiana tournaments</a> — playing an Indiana weekend too? Hotels near Grand Park, Indianapolis, Fort Wayne, Evansville, and South Bend.</li>
-          </ul>
-        </section>
+        
 
         <section class="block">
           <h2>Need a player for one of these weekends?</h2>
@@ -448,6 +441,16 @@
           note: "Perfect Game weekend at Xavier University in Cincinnati — 15/16U and 17/18U divisions, July 22–25.",
           url: "https://www.perfectgame.org/Schedule/GroupedEvents.aspx?gid=27710", linkLabel: "Event page & registration →" },
       ];
+var HOTELS = {
+        "Cincinnati": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DCincinnati%252C%2BOhio%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D943%26latLong%3D39.10132%252C-84.51135%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZIMgBYdZc",
+        "Columbus": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DColumbus%252C%2BOhio%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D874%26latLong%3D39.96132%252C-82.99908%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ5WdPAhmc",
+      };
+      function hotelCity(city) {
+        var s = city.split(/[\u00b7\/\u2013\u2014]/)[0].trim().replace(/,.*$/, '').trim();
+        if (s === 'Grand Park') return 'Westfield';
+        if (s === 'Indy' || s === 'Indianapolis area') return 'Indianapolis';
+        return s;
+      }
       var tournAge = "all", tournMonth = "all", tournQuery = "";
       function renderTournaments() {
         var grid = document.getElementById("tourngrid");
@@ -461,9 +464,11 @@
         document.getElementById("tourncount").textContent = list.length + (list.length === 1 ? " tournament" : " tournaments") + (tournAge === "all" ? "" : " with a bracket in this age range");
         grid.innerHTML = list.map(function (t) {
           var link = t.url ? '<a class="afflink" href="' + t.url + '" target="_blank" rel="noopener">' + (t.linkLabel || 'Host site →') + '</a>' : '<span class="affnote">Entry via host site</span>';
+          var hc = hotelCity(t.city);
+          var hlink = hc && HOTELS[hc] ? ' <a class="afflink" href="' + HOTELS[hc] + '" target="_blank" rel="noopener sponsored">Hotels near ' + hc + ' →</a>' : '';
           return '<article class="card"><div>' + (t.tag ? '<span class="tag red">' + t.tag + '</span>' : '') +
             '</div><h3>' + t.name + '</h3><p class="meta">' + t.city + ' · Ages ' + t.ages + ' · ' + t.months + '</p>' +
-            '<p class="note">' + t.note + '</p><div class="cardfoot"><span class="fee">' + t.fee + '</span>' + link + '</div></article>';
+            '<p class="note">' + t.note + '</p><div class="cardfoot"><span class="fee">' + t.fee + '</span>' + link + hlink + '</div></article>';
         }).join("") || '<div class="empty">No tournaments in that range yet.</div>';
       }
       document.getElementById("tournchips").addEventListener("click", function (e) {
