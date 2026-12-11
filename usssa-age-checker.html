@@ -333,7 +333,7 @@
           <div class="brandsub">Youth baseball in Indiana — tournaments,<br />training, gear &amp; straight answers</div>
         </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav">☰ Menu</button>
-        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html">Home</a><a href="tournaments.html">Tournaments</a><a href="cages.html">Cages Near Me</a><a href="bats.html">Bats</a><a href="training-tools.html">Training Tools</a><a href="gloves.html">Best Gloves</a><a href="best-glove-10u.html">Best Glove 10U</a><a href="best-cleats.html">Best Cleats</a><a href="cleats.html">Starter Kit</a><a href="first-season.html">First Season</a><a href="rec-leagues.html">Rec Leagues</a><a href="questions.html">Team Questions</a><a href="costs-indiana.html">Cost in Indiana</a><a href="player-pool.html">Player Pool</a></nav>
+        <nav class="pages" id="topnav" aria-label="Directory pages"><a href="index.html">Home</a><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Tournaments</a><a href="cages.html">Cages Near Me</a><a href="bats.html">Bats</a><a href="training-tools.html">Training Tools</a><a href="gloves.html">Best Gloves</a><a href="best-glove-10u.html">Best Glove 10U</a><a href="best-cleats.html">Best Cleats</a><a href="cleats.html">Starter Kit</a><a href="first-season.html">First Season</a><a href="rec-leagues.html">Rec Leagues</a><a href="questions.html?utm_source=usssa-age-checker&utm_medium=internal">Team Questions</a><a href="costs-indiana.html">Cost in Indiana</a><a href="player-pool.html">Player Pool</a></nav>
       </div>
     </header>
 
@@ -399,7 +399,7 @@
         <p><strong>Homeschool families:</strong> a grade exception requires a school with a physical location where students attend classes (USSSA Rule 3.01.C). That still applies at 14U, where the exemption survives.</p>
         <p><strong>Other organizations</strong> set their own eligibility rules. Perfect Game, Nations, and rec leagues do not automatically follow USSSA — if your team plays a mixed schedule, check each event's 2027&ndash;28 rules rather than assuming this change applies everywhere.</p>
         <p class="note">Sources: USSSA Official Baseball National By-Laws &amp; Rules, Rule 3.01 (<a href="https://www.usssabaseball.org/images/USSSA_National_By-Laws_3-25-2026.pdf" target="_blank" rel="noopener">official rulebook, PDF</a>) and USSSA's December 2026 announcement that grade exemptions end in August 2027 except at 14U. This checker is a planning aid, not a ruling — your state director has the final word on eligibility.</p>
-        <p><a href="bat-rules.html">Bat rules: USSSA vs. USA &rarr;</a> · <a href="tournaments.html">Indiana tournaments &rarr;</a> · <a href="questions.html">12 questions to ask before joining a travel team &rarr;</a></p>
+        <p><a href="bat-rules.html?utm_source=usssa-age-checker&utm_medium=internal">Bat rules: USSSA vs. USA &rarr;</a> · <a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments &rarr;</a> · <a href="questions.html?utm_source=usssa-age-checker&utm_medium=internal">12 questions to ask before joining a travel team &rarr;</a></p>
       </section>
 
     </main>
@@ -461,35 +461,35 @@
           if (ageDiv < 4 || ageDiv > 18) {
             head = 'Outside the divisions this checker covers';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28, outside the 4U&ndash;18U divisions USSSA runs. Talk to your league director about placement.</p>';
-            next = '<p><a href="tournaments.html">Indiana tournaments &rarr;</a></p>';
+            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments &rarr;</a></p>';
           } else if (exemptionApplied && gradeDiv === 14) {
             head = 'Your player keeps the exemption';
             body = '<p>Your player is <strong>15U by age</strong> for 2027&ndash;28, but 14U is the one division where the grade exemption survives: as an ' + gradeLabel(grade) + ' student they can still play <strong>14U</strong>, with a limit of <strong>three exemption players per team</strong>. Those three spots will be contested — talk to the coach early. And note: 14U bats are BBCOR or wood.</p>';
-            next = '<p><a href="bat-rules.html">Bat rules: what 14U requires &rarr;</a></p>';
+            next = '<p><a href="bat-rules.html?utm_source=usssa-age-checker&utm_medium=internal">Bat rules: what 14U requires &rarr;</a></p>';
           } else if (exemptionApplied) {
             head = 'Yes — your player moves up';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. As a ' + gradeLabel(grade) + ' student, the old grade exemption would have let them play <strong>' + gradeDiv + 'U</strong> with their classmates. From August 2027 that exemption ends, so they play <strong>' + ageDiv + 'U</strong>. Plan tryouts and rosters for ' + ageDiv + 'U' + (ageDiv >= 13 ? ' — and read the bat rules before you buy, because 14U is BBCOR or wood' : '') + '.</p>';
             next = ageDiv >= 13
-              ? '<p><a href="bat-rules.html">Bat rules: what changes at 13U and 14U &rarr;</a></p>'
-              : '<p><a href="tournaments.html">Indiana tournaments for next season &rarr;</a></p>';
+              ? '<p><a href="bat-rules.html?utm_source=usssa-age-checker&utm_medium=internal">Bat rules: what changes at 13U and 14U &rarr;</a></p>'
+              : '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
           } else if (ageDiv === gradeDiv + 1) {
             head = 'No change — the exemption never covered this case';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. Even under the old rule, the grade exemption would not have covered them: a player who turns ' + (gradeDiv + 2) + ' before August 1 was never eligible to play down to ' + gradeDiv + 'U. They were already playing their age division, so the change does not move them.</p>';
-            next = '<p><a href="tournaments.html">Indiana tournaments for next season &rarr;</a></p>';
+            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
           } else if (ageDiv === gradeDiv) {
             head = 'No change';
             body = '<p>Your player is <strong>' + ageDiv + 'U</strong> for 2027&ndash;28 by age, and that is the division their grade matches too. The exemption change does not move them.</p>';
-            next = '<p><a href="tournaments.html">Indiana tournaments for next season &rarr;</a></p>';
+            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
           } else if (ageDiv < gradeDiv) {
             head = 'No change';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. The exemption was for players old for their grade, so ending it does not affect them — they play ' + ageDiv + 'U, and can always play up if a coach asks.</p>';
-            next = '<p><a href="tournaments.html">Indiana tournaments for next season &rarr;</a></p>';
+            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
           } else {
             head = 'No change';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. The grade exemption only ever covered one division down, so it never applied here — they play their age division either way.</p>';
             next = ageDiv >= 13
-              ? '<p><a href="bat-rules.html">Bat rules: what changes at 13U and 14U &rarr;</a></p>'
-              : '<p><a href="tournaments.html">Indiana tournaments for next season &rarr;</a></p>';
+              ? '<p><a href="bat-rules.html?utm_source=usssa-age-checker&utm_medium=internal">Bat rules: what changes at 13U and 14U &rarr;</a></p>'
+              : '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
           }
           var box = document.getElementById('result');
           box.style.display = 'block';
