@@ -446,6 +446,24 @@
           if (g === 3) return '3rd grade';
           return g + 'th grade';
         }
+        function nextStep(div) {
+          var utm = '?utm_source=usssa-age-checker&utm_medium=internal&utm_campaign=result-next-step';
+          var href, label;
+          if (div === 10) {
+            href = 'tournaments-10u.html' + utm;
+            label = 'See Indiana 10U tournaments for next season';
+          } else if (div === 12) {
+            href = 'tournaments-12u.html' + utm;
+            label = 'See Indiana 12U tournaments for next season';
+          } else if (div >= 13) {
+            href = 'bat-rules.html' + utm;
+            label = 'Read the bat rules for ' + div + 'U before you buy';
+          } else {
+            href = 'tournaments.html' + utm;
+            label = 'See Indiana tournaments for next season';
+          }
+          return '<p style="margin-top:12px;"><strong>Next step:</strong> <a href="' + href + '">' + label + ' &rarr;</a></p>';
+        }
         btn.addEventListener('click', function () {
           var month = parseInt(document.getElementById('bmonth').value, 10);
           var year = parseInt(document.getElementById('byear').value, 10);
@@ -462,35 +480,31 @@
           if (ageDiv < 4 || ageDiv > 18) {
             head = 'Outside the divisions this checker covers';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28, outside the 4U&ndash;18U divisions USSSA runs. Talk to your league director about placement.</p>';
-            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments &rarr;</a></p>';
+            next = nextStep(ageDiv);
           } else if (exemptionApplied && gradeDiv === 14) {
             head = 'Your player keeps the exemption';
             body = '<p>Your player is <strong>15U by age</strong> for 2027&ndash;28, but 14U is the one division where the grade exemption survives: as an ' + gradeLabel(grade) + ' student they can still play <strong>14U</strong>, with a limit of <strong>three exemption players per team</strong>. Those three spots will be contested — talk to the coach early. And note: 14U bats are BBCOR or wood.</p>';
-            next = '<p><a href="bat-rules.html?utm_source=usssa-age-checker&utm_medium=internal">Bat rules: what 14U requires &rarr;</a></p>';
+            next = nextStep(14);
           } else if (exemptionApplied) {
             head = 'Yes — your player moves up';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. As a ' + gradeLabel(grade) + ' student, the old grade exemption would have let them play <strong>' + gradeDiv + 'U</strong> with their classmates. From August 2027 that exemption ends, so they play <strong>' + ageDiv + 'U</strong>. Plan tryouts and rosters for ' + ageDiv + 'U' + (ageDiv >= 13 ? ' — and read the bat rules before you buy, because 14U is BBCOR or wood' : '') + '.</p>';
-            next = ageDiv >= 13
-              ? '<p><a href="bat-rules.html?utm_source=usssa-age-checker&utm_medium=internal">Bat rules: what changes at 13U and 14U &rarr;</a></p>'
-              : '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
+            next = nextStep(ageDiv);
           } else if (ageDiv === gradeDiv + 1) {
             head = 'No change — the exemption never covered this case';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. Even under the old rule, the grade exemption would not have covered them: a player who turns ' + (gradeDiv + 2) + ' before August 1 was never eligible to play down to ' + gradeDiv + 'U. They were already playing their age division, so the change does not move them.</p>';
-            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
+            next = nextStep(ageDiv);
           } else if (ageDiv === gradeDiv) {
             head = 'No change';
             body = '<p>Your player is <strong>' + ageDiv + 'U</strong> for 2027&ndash;28 by age, and that is the division their grade matches too. The exemption change does not move them.</p>';
-            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
+            next = nextStep(ageDiv);
           } else if (ageDiv < gradeDiv) {
             head = 'No change';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. The exemption was for players old for their grade, so ending it does not affect them — they play ' + ageDiv + 'U, and can always play up if a coach asks.</p>';
-            next = '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
+            next = nextStep(ageDiv);
           } else {
             head = 'No change';
             body = '<p>Your player is <strong>' + ageDiv + 'U by age</strong> for 2027&ndash;28. The grade exemption only ever covered one division down, so it never applied here — they play their age division either way.</p>';
-            next = ageDiv >= 13
-              ? '<p><a href="bat-rules.html?utm_source=usssa-age-checker&utm_medium=internal">Bat rules: what changes at 13U and 14U &rarr;</a></p>'
-              : '<p><a href="tournaments.html?utm_source=usssa-age-checker&utm_medium=internal">Indiana tournaments for next season &rarr;</a></p>';
+            next = nextStep(ageDiv);
           }
           var box = document.getElementById('result');
           box.style.display = 'block';
