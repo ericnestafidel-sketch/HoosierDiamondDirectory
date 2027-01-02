@@ -344,7 +344,7 @@
 <section class="page active" data-page="illinois-tournaments">
         <div class="crumb">Directory · Neighboring states</div>
         <h1 class="pagetitle">Illinois Youth Baseball Tournaments</h1>
-<p><strong>Next step:</strong> <a href="hotels-chicago.html?utm_source=illinois-tournaments&utm_medium=internal&utm_campaign=jan1-bounce">Where to stay in Chicago</a> · <a href="tournaments.html?utm_source=illinois-tournaments&utm_medium=internal&utm_campaign=jan1-bounce">Compare Indiana weekends</a> · <a href="usssa-age-checker.html?utm_source=illinois-tournaments&utm_medium=internal&utm_campaign=jan1-bounce">Confirm the division</a></p>
+<p><strong>Next step:</strong> <a href="usssa-age-checker.html?utm_source=illinois-tournaments&utm_medium=internal&utm_campaign=jan2-content-first">Confirm the division</a> · <a href="tournaments.html?utm_source=illinois-tournaments&utm_medium=internal&utm_campaign=jan2-content-first">Compare Indiana weekends</a> · <a href="costs-indiana.html?utm_source=illinois-tournaments&utm_medium=internal&utm_campaign=jan2-content-first">Budget the weekend</a></p>
 
         <p class="lede">Perfect Game's 2027 Illinois weekends — eight events in Chicago, on fields at North Park University and Northwestern University in Evanston, all on college fields. Entry fees are per team; where a host has published a 2027 fee it's shown as listed, otherwise it's the typical range for recent seasons — confirm on the host's site before you budget around a number.</p>
         <figure class="photohero"><img src="youth-baseball-game.jpg" alt="A youth baseball game — batter at the plate with the catcher behind him" /><figcaption>Youth baseball at the plate. Photo: Florida Memory, public domain, via Wikimedia Commons.</figcaption></figure>
@@ -414,10 +414,11 @@
         <section class="block">
           <h2>Planning an Illinois weekend?</h2>
           <div class="prose">
-            <p>Before you register, confirm your player&rsquo;s division for next season with the <a href="usssa-age-checker.html">USSSA age checker</a> &mdash; the age cutoff moved, and some kids move up a year early. Then sort the stay: the <a href="hotels-chicago.html">hotels near Northwestern and North Park</a> go fast on Perfect Game weekends.</p>
+            <p>Before you register, confirm your player&rsquo;s division for next season with the <a href="usssa-age-checker.html">USSSA age checker</a> &mdash; the age cutoff moved, and some kids move up a year early.</p>
           </div>
         </section>
         <section class="block"><h2>Crossing into Illinois?</h2><div class="prose"><p><strong>1.</strong> <a href="tournaments.html?utm_source=bounce-audit&amp;utm_medium=internal&amp;utm_campaign=bounce-next-step-dec16">Compare Indiana weekends</a></p><p><strong>2.</strong> <a href="usssa-age-checker.html?utm_source=bounce-audit&amp;utm_medium=internal&amp;utm_campaign=bounce-next-step-dec16">Confirm the division</a></p><p><strong>3.</strong> <a href="costs-indiana.html?utm_source=bounce-audit&amp;utm_medium=internal&amp;utm_campaign=bounce-next-step-dec16">Budget the whole weekend</a></p></div></section>
+<section class="block"><h2>Staying overnight?</h2><div class="prose"><p>Only if you need a room, our <a href="hotels-chicago.html">Chicago-area hotel guide</a> covers stays near Northwestern and North Park. Hotel guides include tracked booking links; if you book through one, this site may earn a small commission at no extra cost to you. See the <a href="disclosure.html">Affiliate Disclosure</a>.</p></div></section>
 </main>
 
 <footer class="site">
@@ -461,15 +462,6 @@
           note: "Perfect Game showcase weekend on fields at North Park University in Chicago and Northwestern University in Evanston — 15/16U and 17/18U divisions, July 22–25.",
           url: "https://www.perfectgame.org/Schedule/GroupedEvents.aspx?gid=26844", linkLabel: "Register on Perfect Game →" },
       ];
-var HOTELS = {
-        "Chicago": "https://expedia.com/affiliate?siteid=1&landingPage=https%3A%2F%2Fwww.expedia.com%2FHotel-Search%3Fdestination%3DChicago%252C%2BIllinois%252C%2BUnited%2BStates%2Bof%2BAmerica%26regionId%3D829%26latLong%3D41.878113%252C-87.629799%26startDate%3D2027-06-04%26endDate%3D2027-06-05%26adults%3D2%26rooms%3D1%26sort%3DRECOMMENDED&camref=1100l6A87P&creativeref=1100l68075&adref=PZ6PF2BG_C",
-      };
-      function hotelCity(city) {
-        var s = city.split(/[\u00b7\/\u2013\u2014]/)[0].trim().replace(/,.*$/, '').trim();
-        if (s === 'Grand Park') return 'Westfield';
-        if (s === 'Indy' || s === 'Indianapolis area') return 'Indianapolis';
-        return s;
-      }
       var tournAge = "all", tournMonth = "all", tournQuery = "";
       function renderTournaments() {
         var grid = document.getElementById("tourngrid");
@@ -483,18 +475,9 @@ var HOTELS = {
         document.getElementById("tourncount").textContent = list.length + (list.length === 1 ? " tournament" : " tournaments") + (tournAge === "all" ? "" : " with a bracket in this age range");
         grid.innerHTML = list.map(function (t) {
           var link = t.url ? '<a class="afflink" href="' + t.url + '" target="_blank" rel="noopener">' + (t.linkLabel || 'Host site →') + '</a>' : '<span class="affnote">Entry via host site</span>';
-          var hc = hotelCity(t.city);
-          var hurl = hc && HOTELS[hc] ? HOTELS[hc] : '';
-          if (hurl && t.ci) {
-            hurl = hurl.replace(/startDate%3D[\d-]+/, 'startDate%3D' + t.ci)
-                       .replace(/endDate%3D[\d-]+/, 'endDate%3D' + t.co)
-                       .replace(/d1%3D[\d-]+/, 'd1%3D' + t.ci)
-                       .replace(/d2%3D[\d-]+/, 'd2%3D' + t.co);
-          }
-          var hlink = hurl ? ' <a class="afflink" href="' + hurl + '" target="_blank" rel="noopener sponsored">Hotels near ' + hc + ' →</a>' : '';
           return '<article class="card"><div>' + (t.tag ? '<span class="tag red">' + t.tag + '</span>' : '') +
             '</div><h3>' + t.name + '</h3><p class="meta">' + t.city + ' · Ages ' + t.ages + ' · ' + t.months + '</p>' +
-            '<p class="note">' + t.note + '</p><div class="cardfoot"><span class="fee">' + t.fee + '</span>' + link + hlink + '</div></article>';
+            '<p class="note">' + t.note + '</p><div class="cardfoot"><span class="fee">' + t.fee + '</span>' + link + '</div></article>';
         }).join("") || '<div class="empty">No tournaments in that range yet.</div>';
       }
       document.getElementById("tournchips").addEventListener("click", function (e) {
