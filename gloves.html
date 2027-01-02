@@ -312,6 +312,7 @@
       .hero .searchbar { margin: 14px 0 0; }
       .hero .searchbar input[type="search"] { background: #fff; }
       @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+      .pickimg { width: 100%; height: 220px; object-fit: contain; background: #fff; border-radius: 8px; }
     </style>
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5227007751752536" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Best Youth Baseball Gloves: Size by Age &amp; Position | Hoosier Diamond Directory", "description": "Youth glove size chart by age (4\u201314), infield vs outfield vs first-base and catcher&#x27;s mitts \u2014 with retailer links.", "url": "https://hoosier-diamond-directory.vercel.app/gloves.html", "image": "https://hoosier-diamond-directory.vercel.app/gloves-wall.jpg", "isPartOf": {"@type": "WebSite", "name": "Hoosier Diamond Directory", "url": "https://hoosier-diamond-directory.vercel.app/"}}</script>
@@ -501,39 +502,39 @@ function pickCard(p) {
         var note = p.amazon
           ? 'Amazon link is an affiliate link — same price for you, small cut to this site if you buy.'
           : 'Retailer link — same price for you, no cut to this site yet.';
-        return '<article class="card pick"><div><span class="tag">' + p.badge + '</span></div><h3>' + p.name + '</h3>' + ages +
+        return '<article class="card pick"><div><span class="tag">' + p.badge + '</span></div><img class="pickimg" src="products/' + p.img + '" alt="' + p.name + '" loading="lazy"><h3>' + p.name + '</h3>' + ages +
           '<p class="why">' + p.why + '</p><div class="cardfoot"><span class="price">' + p.price + '</span>' + link + amz + '</div>' +
           '<span class="affnote">' + note + '</span></article>';
       }
 
       var GLOVES = [
-        { badge: "Tee Ball · 9.5″", name: "Franklin Sports RTP Tee Ball Glove & Ball Set", price: "$24.99", retailer: "Kohl's", ages: "Best for: Ages 4–6 · Any position",
+        { badge: "Tee Ball · 9.5″", name: "Franklin Sports RTP Tee Ball Glove & Ball Set", img: "franklin-rtp-tee-ball-glove.jpg", price: "$24.99", retailer: "Kohl's", ages: "Best for: Ages 4–6 · Any position",
           url: "https://www.kohls.com/product/prd-7519124/franklin-sports-rtp-95-in-teeball-glove-ball-set.jsp?skuid=62923051",
           amazon: "https://www.amazon.com/dp/B013LQBMNI?tag=hoosierdiamon-20",
           why: "Light, soft and ready to play with a foam ball included. For a 5-year-old, closing the glove at all is the skill — this one lets them. Don't spend more until 8U." },
-        { badge: "Infield / Utility · 10.5″", name: "Mizuno Prospect PowerClose 10.5″", price: "$49.95", retailer: "SPC Sports", ages: "Best for: Ages 7–8 · Infield or everywhere",
+        { badge: "Infield / Utility · 10.5″", name: "Mizuno Prospect PowerClose 10.5″", img: "mizuno-prospect-powerclose-105.jpg", price: "$49.95", retailer: "SPC Sports", ages: "Best for: Ages 7–8 · Infield or everywhere",
           url: "https://spcsports.com/products/mizuno-prospect-powerclose-10-1-2-baseball-glove-gpp1050y3ry",
           amazon: "https://www.amazon.com/dp/B07DLJDH8Y?tag=hoosierdiamon-20",
           why: "The PowerClose notch genuinely helps smaller hands squeeze the ball shut — a real feature, not marketing. The right first “real leather” glove for coach-pitch ages." },
-        { badge: "Infield · 10.5″", name: "Rawlings Highlight Series 10.5″", price: "$54.99", retailer: "Dick's Sporting Goods", ages: "Best for: Ages 7–10 · Infield",
+        { badge: "Infield · 10.5″", name: "Rawlings Highlight Series 10.5″", img: "rawlings-highlight-105.jpg", price: "$54.99", retailer: "Dick's Sporting Goods", ages: "Best for: Ages 7–10 · Infield",
           url: "https://www.dickssportinggoods.com/p/rawlings-10-5-youth-highlight-series-usa-baseball-glove-26rawbbase4t0yybzfzeq/26rawbbase4t0yybzfzeq?sku=28495188",
           why: "Sure Catch heel makes it easy to close, with a shallow youth pocket that teaches quick transfers instead of trapping the ball deep. A step up from tee-ball softness without a step up in stiffness." },
-        { badge: "Infield · 11″", name: "Wilson A500 11″ Youth Glove", price: "$74.99", retailer: "Dick's Sporting Goods", ages: "Best for: Ages 8–10 · Infield (works outfield too)",
+        { badge: "Infield · 11″", name: "Wilson A500 11″ Youth Glove", img: "wilson-a500-11.jpg", price: "$74.99", retailer: "Dick's Sporting Goods", ages: "Best for: Ages 8–10 · Infield (works outfield too)",
           url: "https://www.dickssportinggoods.com/p/wilson-11-youth-a500-series-glove-24wily500bsbll11rbgl/24wily500bsbll11rbgl?color=Blue%2FGrey",
           amazon: "https://www.amazon.com/dp/B0D8929LPL?tag=hoosierdiamon-20",
           why: "Top-grain leather that breaks in fast, with shorter finger stalls and a self-adjusting wrist for youth hands. The default 10U infield pick — sized right for the 10.75″–11.5″ window. Wilson direct has it from $42.48 (left-hand throw on sale; right-hand throw showed $84.95)." },
-        { badge: "Infield · 11″", name: "Rawlings 11″ Youth Glove (Sure Catch heel design)", price: "~$38", retailer: "Rawlings.com", ages: "Best for: Ages 8–12 · Infield",
+        { badge: "Infield · 11″", name: "Rawlings 11″ Youth Glove (Sure Catch heel design)", img: "rawlings-sure-catch-11.jpg", price: "~$38", retailer: "Rawlings.com", ages: "Best for: Ages 8–12 · Infield",
           url: "https://www.rawlings.com/product/SC110BGH-0%2F3.html",
           amazon: "https://www.amazon.com/dp/B07VDFZ7C9?tag=hoosierdiamon-20",
           why: "Rawlings' easy-close heel design — “Sure Catch” is the heel feature, not a model name — with the size chart printed right on the product page: 10.25″–11.5″ is their youth infield range. Good budget leather alternative to the A500. Out of stock at Rawlings.com as of Nov 28, 2026, and the Rawlings link is the left-hand-throw variant — the Amazon link is the right-hand-throw glove." },
-        { badge: "Outfield / Utility · 11.5″", name: "Rawlings Select Pro Lite 11.5″", price: "$79.95", retailer: "JustBallGloves", ages: "Best for: Ages 9–12 · Outfield, pitcher or utility",
+        { badge: "Outfield / Utility · 11.5″", name: "Rawlings Select Pro Lite 11.5″", img: "rawlings-select-pro-lite-115.jpg", price: "$79.95", retailer: "JustBallGloves", ages: "Best for: Ages 9–12 · Outfield, pitcher or utility",
           url: "https://www.justballgloves.com/product/rawlings-select-pro-lite-11-5--youth-baseball-glove--spl150bbcb/39174/",
           amazon: "https://www.amazon.com/dp/B08K9DSQZ6?tag=hoosierdiamon-20",
           why: "90% broken-in from the factory, youth pro-taper fit, and enough length (11.5″) for the outfield without being a sail in the infield. The one-glove pick for 11U–12U players who rotate." },
-        { badge: "First Base Mitt · 11.5″", name: "Rawlings Renegade 11.5″ Youth First Base Mitt", price: "$79.95", retailer: "JustBallGloves", ages: "Best for: Ages 8–12 · First base only",
+        { badge: "First Base Mitt · 11.5″", name: "Rawlings Renegade 11.5″ Youth First Base Mitt", img: "rawlings-renegade-1b-mitt.jpg", price: "$79.95", retailer: "JustBallGloves", ages: "Best for: Ages 8–12 · First base only",
           url: "https://www.justballgloves.com/product/rawlings-renegade-11-5--youth-baseball-first-base-mitt--r115fbm/30547/",
           why: "Extra padding, a deep pocket and the long curved shape for scooping throws in the dirt — sized for youth hands (listed for ages 7–12). Buy it only once first base is their regular spot." },
-        { badge: "Catcher's Mitt · 32″ around", name: "Wilson A500 32″ Youth Catcher's Mitt", price: "$80.96 on sale (list $89.95)", retailer: "Wilson.com", ages: "Best for: Ages 7–12 · Catcher only",
+        { badge: "Catcher's Mitt · 32″ around", name: "Wilson A500 32″ Youth Catcher's Mitt", img: "wilson-a500-catcher-mitt.jpg", price: "$80.96 on sale (list $89.95)", retailer: "Wilson.com", ages: "Best for: Ages 7–12 · Catcher only",
           url: "https://www.wilson.com/en-us/products/a500-32-youth-baseball-catchers-mitt-wbw102055",
           why: "Youth-sized mitt with real padding, a closed web and an adjustable wrist — Wilson lists the A500 32″ as its youth learner's mitt for receiving and blocking. If your player catches more than a game a week, their own mitt beats the team bag's." }
       ];
